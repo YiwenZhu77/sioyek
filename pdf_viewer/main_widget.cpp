@@ -1404,6 +1404,7 @@ std::wstring MainWidget::get_status_string(bool is_right) {
     status_string.replace("%{current_page}", QString::number(get_current_page_number() + 1));
     status_string.replace("%{current_page_label}", QString::fromStdWString(get_current_page_label()));
     status_string.replace("%{num_pages}", QString::number(main_document_view->get_document()->num_pages()));
+    status_string.replace("%{zoom_level}", QString::number(main_document_view->get_zoom_level(), 'f', 2));
 
     if (chapter_name.size() > 0) {
         status_string.replace("%{chapter_name}", " [ " + QString::fromStdWString(chapter_name) + " ] ");
